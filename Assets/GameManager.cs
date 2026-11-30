@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
 
     void Start(){
         pController = player.GetComponent<PlayerController>();
+        pController.swapWeapons.AddListener(swapWeapons);
         pShooting = player.GetComponent<PlayerShooting>();
         pShooting.gun.shotEvent.AddListener(WeaponFired);
         ui = GetComponent<UIManager>();
@@ -32,14 +33,23 @@ public class GameManager : MonoBehaviour
             ui.updateAmmo(pShooting.gun.getCurAmmo(), pShooting.gun.magSize);
             ui.updateHealth(pController.getCurHealth(), pController.getMaxHealth());
         }
-        presenter.SetBullets(pShooting.gun.getCurAmmo() > 0);
 
+        if(pShooting.gun != null){
+            presenter.SetBullets(pShooting.gun.getCurAmmo() > 0);
+            pShooting.gun.bulletSpawnPoint = pController.cam.ScreenToWorldPoint(presenter.firepoint.position + Vector3.forward * pShooting.gun.bullet.GetComponent<Bullet>().distanceFromPlayer);
+        }
         // update the bullet spawn point
-        pShooting.gun.bulletSpawnPoint = pController.cam.ScreenToWorldPoint(presenter.firepoint.position + Vector3.forward * pShooting.gun.bullet.GetComponent<Bullet>().distanceFromPlayer);
+        
     }
 
     void WeaponFired()
     {
         presenter.Fire();
+    }
+
+    void swapWeapons()
+    {
+        pShooting.gun = pController.curWeapon.GetComponent<Gun>();
+        presenter = pController.curPresenter.GetComponent<WeaponPresenter>();
     }
 }

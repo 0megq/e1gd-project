@@ -10,9 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 5738456080911321149}
   - component: {fileID: 5228466449822864469}
-  m_Layer: 0
-  m_Name: Weapon_01
-  m_TagString: Untagged
+  m_Layer: 6
+  m_Name: Megaphone
+  m_TagString: Weapon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -49,6 +49,7 @@ MonoBehaviour:
   magSize: 5
   bullet: {fileID: 6502374404013988439, guid: 27f98f85c40bb9b4b99d9fcfc8c78dda, type: 3}
   bulletSpawnPoint: {x: 0, y: 0, z: 0}
+  particleSystem: {fileID: 0}
   shotEvent:
     m_PersistentCalls:
       m_Calls: []
