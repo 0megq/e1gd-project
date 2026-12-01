@@ -17,17 +17,14 @@ public class GameManager : MonoBehaviour
         pShooting = player.GetComponent<PlayerShooting>();
         pShooting.gun.shotEvent.AddListener(WeaponFired);
         ui = GetComponent<UIManager>();
+        if (ui != null) ui.updateWave(1);
         spawner = GetComponent<SpawnManager>();
+        if (spawner != null) spawner.WaveStarted += OnWaveStarted;
     }
 
     // Update is called once per frame
     void Update()
     {
-        enemyCount = GameObject.FindGameObjectsWithTag("Enemy").Length;
-        if(spawner != null && enemyCount == 0)
-        {
-            spawner.spawn(waveNum);
-        }
 
         if (ui != null) {
             ui.updateAmmo(pShooting.gun.getCurAmmo(), pShooting.gun.magSize);
@@ -51,5 +48,17 @@ public class GameManager : MonoBehaviour
     {
         pShooting.gun = pController.curWeapon.GetComponent<Gun>();
         presenter = pController.curPresenter.GetComponent<WeaponPresenter>();
+    }
+    
+    // this is just to update wave count ui
+    void OnWaveStarted(int wave)
+    {
+        if (ui != null) ui.updateWave(wave);
+    }
+
+    // this is for wave count ui as well
+    void OnDestroy()
+    {
+        if (spawner != null) spawner.WaveStarted -= OnWaveStarted;
     }
 }

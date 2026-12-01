@@ -1,5 +1,8 @@
-using System;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
+
 
 public class SpawnManager : MonoBehaviour
 {
@@ -12,36 +15,72 @@ public class SpawnManager : MonoBehaviour
     [SerializeField] float growthPerWave = 2f;
     [SerializeField] float timeBetweenWaves = 5f;
     [SerializeField] float spawnInterval = 0.4f;
+    [SerializeField] int maxAlive = 25;
 
-    int aliveEnemies;
-    private GameObject[] spawnPoints;
+    // this is so enemies dont appear in the exact same spawn point every round
+    [Header("Spawn position")]
+    [SerializeField] float spawnJitter = 2f;
 
-    public int WaveNum { get; private set; } = 0;
+
+    readonly List<BaseEnemy> alive = new List<BaseEnemy>();
+    GameObject[] spawnPoints;
+
+    public int WaveNum { get; private set; }
+    public int AliveCount => CountAlive();
     public event System.Action<int> WaveStarted;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         spawnPoints = GameObject.FindGameObjectsWithTag("SpawnPoint");
+        StartCoroutine(WaveLoop());
 
     }
 
-    // Update is called once per frame
-    void Update()
+    IEnumerator WaveLoop()
     {
-        
-    }
-
-    public void spawn(int wave)
-    {
-        int groupSize = wave;
-        for(int i = 0; i < spawnPoints.Length; i++)
+        while (true)
         {
-            int type = UnityEngine.Random.Range(0,enemyTypes.Length);
-            for(int j = 0; j < groupSize; j++)
-            {   
-                BaseEnemy enemy = Instantiate(enemyTypes[type], spawnPoints[i].transform.position, Quaternion.identity);
+            yield return new WaitForSeconds(timeBetweenWaves);
+
+            WaveNum++;
+            WaveStarted?.Invoke(WaveNum);
+            int total = EnemiesForWave(WaveNum);
+
+            for (int i = 0; i < total; i++)
+            {
+                while (CountAlive() >= maxAlive) yield return null;
+                SpawnOne();
+                yield return new WaitForSeconds(spawnInterval);
             }
+
+            // wait for player to clear wave
+            while (CountAlive() > 0) yield return null;
         }
+    }
+
+    int EnemiesForWave(int wave)
+    {
+        return baseEnemies + Mathf.RoundToInt(growthPerWave * (wave - 1));
+    }
+
+    int CountAlive()
+    {
+        alive.RemoveAll(e => e == null || !e.gameObject.activeInHierarchy);
+        return alive.Count;
+    }
+
+    void SpawnOne()
+    {
+        BaseEnemy prefab = enemyTypes[Random.Range(0, enemyTypes.Length)];
+        Transform point = spawnPoints[Random.Range(0, spawnPoints.Length)].transform;
+
+        Vector2 offset = Random.insideUnitCircle * spawnJitter;
+        Vector3 pos = point.position + new Vector3(offset.x, 0, offset.y);
+
+        if (NavMesh.SamplePosition(pos, out NavMeshHit hit, 5f, NavMesh.AllAreas))
+            pos = hit.position;
+
+        alive.Add(Instantiate(prefab, pos, Quaternion.identity));
     }
 }

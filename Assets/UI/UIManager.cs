@@ -6,6 +6,7 @@ public class UIManager : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI ammoCount;
     [SerializeField] TextMeshProUGUI health;
+    [SerializeField] TextMeshProUGUI waveCount;
 
     // Update is called once per frame
     void Update()
@@ -21,5 +22,11 @@ public class UIManager : MonoBehaviour
     //updates player health text
     public void updateHealth(float curHealth, float maxHealth){
         health.text = "Health: " + curHealth + "/" + maxHealth;
+    }
+
+    //updates wave text
+    public void updateWave(int wave)
+    {
+        waveCount.text = "Wave: " + wave;
     }
 }
