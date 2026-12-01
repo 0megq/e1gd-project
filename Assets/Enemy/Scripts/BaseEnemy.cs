@@ -27,6 +27,8 @@ public class BaseEnemy : MonoBehaviour
 
     protected Renderer enemyRenderer;
 
+    protected EnemyHealthBarController healthBarController;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected virtual void Start()
     {
@@ -42,6 +44,13 @@ public class BaseEnemy : MonoBehaviour
         }
 
         TryGetComponent<Renderer>(out enemyRenderer);
+
+        TryGetComponent<EnemyHealthBarController>(out healthBarController);
+
+        if (healthBarController != null)
+        {
+            healthBarController.SetHealth(health, maxHealth);
+        }
     }
 
     protected void TrackPlayerTarget()
@@ -59,6 +68,11 @@ public class BaseEnemy : MonoBehaviour
         }
 
         health -= damage;
+
+        if (healthBarController != null)
+        {
+            healthBarController.SetHealth(health, maxHealth);
+        }
     }
 
     protected virtual void Attack()
