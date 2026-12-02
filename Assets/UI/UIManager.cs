@@ -1,12 +1,15 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+using System.Collections;
 
 public class UIManager : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI ammoCount;
     [SerializeField] TextMeshProUGUI health;
     [SerializeField] TextMeshProUGUI waveCount;
+    [SerializeField] TextMeshProUGUI waveProgress;
+    [SerializeField] TextMeshProUGUI waveTimer;
 
     // Update is called once per frame
     void Update()
@@ -28,5 +31,24 @@ public class UIManager : MonoBehaviour
     public void updateWave(int wave)
     {
         waveCount.text = "Wave: " + wave;
+    }
+
+    public void updateProgress(int enemies, int totEnemies)
+    {
+        waveProgress.text = "Enemies: " + enemies + "/" + totEnemies;
+    }
+
+    public IEnumerator startTimer()
+    {
+        Debug.Log("wave started");
+        waveTimer.enabled = true;
+
+        for(int i = 5; i >= 0; i--)
+        {
+            waveTimer.text = "Wave Starting In: " + i;
+            yield return new WaitForSeconds(1);
+        }
+
+        waveTimer.enabled = false;
     }
 }

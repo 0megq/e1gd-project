@@ -29,6 +29,8 @@ public class SpawnManager : MonoBehaviour
     public int AliveCount => CountAlive();
     public event System.Action<int> WaveStarted;
 
+    public int totalEnemies = 0;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -41,10 +43,11 @@ public class SpawnManager : MonoBehaviour
     {
         while (true)
         {
-            yield return new WaitForSeconds(timeBetweenWaves);
-
             WaveNum++;
             WaveStarted?.Invoke(WaveNum);
+
+            yield return new WaitForSeconds(timeBetweenWaves);
+            
             int total = EnemiesForWave(WaveNum);
 
             for (int i = 0; i < total; i++)
@@ -59,7 +62,7 @@ public class SpawnManager : MonoBehaviour
         }
     }
 
-    int EnemiesForWave(int wave)
+    public int EnemiesForWave(int wave)
     {
         return baseEnemies + Mathf.RoundToInt(growthPerWave * (wave - 1));
     }

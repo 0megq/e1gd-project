@@ -9,7 +9,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] WeaponPresenter presenter;
     UIManager ui;
     SpawnManager spawner;
-    int waveNum = 1;
+    int waveNum = 0;
     int enemyCount = 0;
 
     [SerializeField] GameObject[] weapons;
@@ -38,6 +38,7 @@ public class GameManager : MonoBehaviour
         if (ui != null) {
             ui.updateAmmo(pShooting.gun.getCurAmmo(), pShooting.gun.magSize);
             ui.updateHealth(pController.getCurHealth(), pController.getMaxHealth());
+            ui.updateProgress(spawner.AliveCount, spawner.EnemiesForWave(waveNum));
         }
 
         presenter.SetBullets(pShooting.gun.getCurAmmo() > 0);
@@ -62,17 +63,14 @@ public class GameManager : MonoBehaviour
 
         if(val > 0f && weaponIndex < weapons.Length - 1)
         {
-            Debug.Log("increase");
             weaponIndex++;
         }else if(val < 0f && weaponIndex > 0)
         {
-            Debug.Log("decrease");
             weaponIndex--;
         }
 
         if(weaponIndex != prevWeaponIndex)
         {
-            Debug.Log("Swapped");
             weaponPresenters[prevWeaponIndex].SetActive(false);
             weapons[prevWeaponIndex].SetActive(false);
             weaponPresenters[weaponIndex].SetActive(true);
@@ -87,7 +85,11 @@ public class GameManager : MonoBehaviour
     // this is just to update wave count ui
     void OnWaveStarted(int wave)
     {
-        if (ui != null) ui.updateWave(wave);
+        waveNum++;
+        if (ui != null){
+            ui.updateWave(wave);
+            StartCoroutine(ui.startTimer());
+        }
     }
 
     // this is for wave count ui as well
