@@ -327,7 +327,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89a446e102e9655409515fbb65c14af1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  speed: 5
+  speed: 10
   jumpPow: 8
   sens: 0.25
   swapWeapons:
@@ -402,6 +402,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6118451615289223347, guid: a4960560ffb11754c82e69703d8c6934, type: 3}
+      propertyPath: audioSource
+      value: 
+      objectReference: {fileID: 407461583839649053}
+    - target: {fileID: 6118451615289223347, guid: a4960560ffb11754c82e69703d8c6934, type: 3}
       propertyPath: bulletSpawnPoint.x
       value: 0
       objectReference: {fileID: 0}
@@ -416,19 +420,124 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3721754841168484499, guid: a4960560ffb11754c82e69703d8c6934, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 407461583839649053}
   m_SourcePrefab: {fileID: 100100000, guid: a4960560ffb11754c82e69703d8c6934, type: 3}
 --- !u!114 &1665066273069429455 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6118451615289223347, guid: a4960560ffb11754c82e69703d8c6934, type: 3}
   m_PrefabInstance: {fileID: 4896146890048133756}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 8094323029481603823}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 05f7cbe73fb1d4e4c81cccd5b24d1058, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gun
+--- !u!1 &8094323029481603823 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3721754841168484499, guid: a4960560ffb11754c82e69703d8c6934, type: 3}
+  m_PrefabInstance: {fileID: 4896146890048133756}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &407461583839649053
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8094323029481603823}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!4 &8871844169995491413 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4102080948953170473, guid: a4960560ffb11754c82e69703d8c6934, type: 3}
