@@ -99,6 +99,7 @@ public class PlayerController : MonoBehaviour
     public void ReceiveDamage(float amount)
     {
         health = Mathf.Clamp(0, health - amount, maxHealth);
+        GetComponent<AudioSource>().Play();
 
         if (health <= 0)
         {
