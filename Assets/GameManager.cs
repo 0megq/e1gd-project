@@ -20,7 +20,12 @@ public class GameManager : MonoBehaviour
         pController = player.GetComponent<PlayerController>();
         pController.swapWeapons.AddListener(swapWeapons);
         pShooting = player.GetComponent<PlayerShooting>();
-        pShooting.gun.shotEvent.AddListener(WeaponFired);
+        foreach (GameObject w in weapons)
+        {
+            Gun g = w.GetComponent<Gun>();
+            g.shotEvent.AddListener(WeaponFired);
+            g.reloadEvent.AddListener(WeaponReloading);
+        }
         ui = GetComponent<UIManager>();
         if (ui != null) ui.updateWave(1);
         spawner = GetComponent<SpawnManager>();
@@ -43,6 +48,11 @@ public class GameManager : MonoBehaviour
     void WeaponFired()
     {
         presenter.Fire();
+    }
+    
+    void WeaponReloading()
+    {
+        presenter.Reload();
     }
 
     void swapWeapons(float val)
@@ -72,7 +82,6 @@ public class GameManager : MonoBehaviour
         presenter = weaponPresenters[weaponIndex].GetComponent<WeaponPresenter>();
         pShooting.gun = weapons[weaponIndex].GetComponent<Gun>();
 
-        pShooting.gun.shotEvent.AddListener(WeaponFired);
     }
     
     // this is just to update wave count ui

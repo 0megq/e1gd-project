@@ -10,7 +10,9 @@ public class WeaponPresenter : MonoBehaviour
         Megaphone,
         Fingergun
     }
-
+    public AudioSource audioSource;
+    public AudioClip shootSound;
+    public AudioClip reloadSound;
     void Start()
     {
         animator = GetComponent<Animator>();
@@ -21,11 +23,13 @@ public class WeaponPresenter : MonoBehaviour
         Debug.Log("Fired");
         // determine the animation to play based on input and the current selected weapon
         animator.SetTrigger("fire");
+        if (shootSound != null) audioSource.PlayOneShot(shootSound);
     }
 
     public void Reload()
     {
         animator.SetTrigger("beginReload");
+        if (reloadSound != null) audioSource.PlayOneShot(reloadSound);
     }
     
     public void SetBullets(bool hasBullets)

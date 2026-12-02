@@ -17,8 +17,8 @@ public class Gun : MonoBehaviour
     public bool isReloading = false;
     protected float nextTimeToFire = 0f;
 
-    public UnityEvent shotEvent; 
-
+    public UnityEvent shotEvent;
+    public UnityEvent reloadEvent;
     void Start()
     {
         currentAmmo = magSize;
@@ -57,6 +57,7 @@ public class Gun : MonoBehaviour
     public IEnumerator Reload()
     {
         isReloading = true;
+        reloadEvent.Invoke();
 
         yield return new WaitForSeconds(reloadTime);
 
