@@ -64,14 +64,14 @@ public class FlyingRangedEnemy : BaseEnemy
 
         RaycastHit hit;
 
-        if (Physics.SphereCast(startPos, radius, Vector3.up, out hit, desiredY + radius, lineOfSightLayers))
+        if (Physics.SphereCast(startPos, radius, Vector3.up, out hit, desiredY + height + radius, lineOfSightLayers))
         {
-            float maxSafeHeight = hit.distance - (radius * 0.5f);
+            float maxSafeHeight = hit.distance - (radius * 0.5f) - height;
 
             desiredY = Mathf.Min(desiredY, maxSafeHeight);
         }
 
-        float minSafeHeight = radius;
+        float minSafeHeight = Mathf.Max(0f, radius - height);
         desiredY = Mathf.Max(desiredY, minSafeHeight);
 
         Vector3 targetHeight = new Vector3(0, desiredY, 0);
@@ -79,7 +79,7 @@ public class FlyingRangedEnemy : BaseEnemy
 
         if (target != null)
         {
-            Quaternion targetRotation = Quaternion.LookRotation(target.position - body.position);
+            Quaternion targetRotation = Quaternion.LookRotation(target.position - (body.position + new Vector3(0, height, 0)));
             body.rotation = Quaternion.Slerp(body.rotation, targetRotation, Time.deltaTime * 5f);
         }
     }
@@ -233,8 +233,8 @@ public class FlyingRangedEnemy : BaseEnemy
         {
             return false;
         }
-        Vector3 startPosition = body.position;
-        Vector3 directionToPlayer = (target.position - body.position).normalized;
+        Vector3 startPosition = body.position + new Vector3(0, height, 0);
+        Vector3 directionToPlayer = (target.position - startPosition).normalized;
 
         if (Physics.Raycast(startPosition, directionToPlayer, out RaycastHit hit, attackRange, lineOfSightLayers))
         {
