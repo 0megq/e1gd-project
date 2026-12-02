@@ -127,8 +127,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c589193e855e2a438e672bbb8797204, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
-  speed: 10
-  lifeTime: 1.5
+  speed: 5
+  lifeTime: 0.5
   damage: 20
   destroyOnCollision: 0
   rot: {x: 0, y: 90, z: 0}
