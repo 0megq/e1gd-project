@@ -254,10 +254,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ef927a377809a546a0e670a0882e895, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChargeEnemy
-  maxHealth: 10
+  maxHealth: 60
   speed: 3
   damageAmount: 10
   target: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: 2b9919946551d9846bf4a859697332db, type: 3}
+  deathSound: {fileID: 8300000, guid: 973f2cae01c37fc4db3cf74bfc384ab4, type: 3}
   attackRange: 2
   lineOfSightLayers:
     serializedVersion: 2

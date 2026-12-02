@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Audio;
 
 public class BaseEnemy : MonoBehaviour
 {
@@ -22,6 +23,9 @@ public class BaseEnemy : MonoBehaviour
     [SerializeField] protected float damageAmount = 10f;
 
     [SerializeField] protected Transform target;
+    [SerializeField] protected AudioClip hitSound;
+    [SerializeField] AudioMixerGroup sfxGroup;
+    [SerializeField] protected AudioClip deathSound;
 
     protected NavMeshAgent agent = null;
 
@@ -63,8 +67,12 @@ public class BaseEnemy : MonoBehaviour
         if (health - damage <= 0)
         {
             Debug.Log(health);
-
+            if (deathSound != null) PlaySound(deathSound);
             Destroy(gameObject);
+        }
+        else if (hitSound != null)
+        {
+            PlaySound(hitSound);
         }
 
         health -= damage;
@@ -78,5 +86,18 @@ public class BaseEnemy : MonoBehaviour
     protected virtual void Attack()
     {
         // Debug.Log("Attack!");
+    }
+
+    void PlaySound(AudioClip clip)
+    {
+        if (clip == null) return;
+        GameObject go = new GameObject("TempSFX");
+        go.transform.position = transform.position;
+        AudioSource src = go.AddComponent<AudioSource>();
+        src.clip = clip;
+        src.outputAudioMixerGroup = sfxGroup;
+        src.spatialBlend = 1f;
+        src.Play();
+        Destroy(go, clip.length);
     }
 }

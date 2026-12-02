@@ -69,10 +69,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebe77a1cd3e133e41b25e4100efbd9f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlyingRangedEnemy
-  maxHealth: 100
+  maxHealth: 35
   speed: 5
   damageAmount: 10
   target: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: 2b9919946551d9846bf4a859697332db, type: 3}
+  deathSound: {fileID: 8300000, guid: 973f2cae01c37fc4db3cf74bfc384ab4, type: 3}
   flightHeight: 10
   bobbingSpeed: 2
   bobbingAmount: 1
@@ -212,6 +214,8 @@ MonoBehaviour:
   speed: 5
   damageAmount: 10
   target: {fileID: 0}
+  hitSound: {fileID: 0}
+  deathSound: {fileID: 0}
   enemy: {fileID: 2421537797369344841}
 --- !u!65 &2771414724333207414
 BoxCollider:
