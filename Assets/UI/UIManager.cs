@@ -2,6 +2,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using System.Collections;
+using UnityEngine.SceneManagement;
 
 public class UIManager : MonoBehaviour
 {
@@ -40,7 +41,6 @@ public class UIManager : MonoBehaviour
 
     public IEnumerator startTimer()
     {
-        Debug.Log("wave started");
         waveTimer.enabled = true;
 
         for(int i = 5; i >= 0; i--)
@@ -50,5 +50,18 @@ public class UIManager : MonoBehaviour
         }
 
         waveTimer.enabled = false;
+    }
+
+    public IEnumerator lose()
+    {
+        waveTimer.enabled = true;
+
+        waveTimer.text = "You Died";
+
+        yield return new WaitForSecondsRealtime(2);
+
+        waveTimer.enabled = false;
+
+        SceneManager.LoadScene("MainMenu");
     }
 }

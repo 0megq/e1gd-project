@@ -1,5 +1,6 @@
 using Unity.VisualScripting.ReorderableList.Element_Adder_Menu;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -15,6 +16,7 @@ public class GameManager : MonoBehaviour
     int weaponIndex = 0;
 
     void Start(){
+        Time.timeScale = 1f;
         pController = player.GetComponent<PlayerController>();
         pController.swapWeapons.AddListener(swapWeapons);
         pShooting = player.GetComponent<PlayerShooting>();
@@ -32,6 +34,16 @@ public class GameManager : MonoBehaviour
             ui.updateHealth(pController.getCurHealth(), pController.getMaxHealth());
             ui.updateProgress(spawner.AliveCount, spawner.EnemiesForWave(waveNum));
         }
+
+        if(player.GetComponent<PlayerController>().health <= 0)
+        {
+            Time.timeScale = 0f;
+
+            if(ui != null)
+            {
+                StartCoroutine(ui.lose());
+            }
+        }
     }
 
     void swapWeapons(float val)
@@ -39,10 +51,10 @@ public class GameManager : MonoBehaviour
         int prevWeaponIndex = weaponIndex;
         
 
-        if(val > 0f && weaponIndex < weapons.Length - 1)
+        if(val < 0f && weaponIndex < weapons.Length - 1)
         {
             weaponIndex++;
-        }else if(val < 0f && weaponIndex > 0)
+        }else if(val > 0f && weaponIndex > 0)
         {
             weaponIndex--;
         }

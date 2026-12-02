@@ -5,7 +5,7 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Nick/EnvironmentTest.unity
     guid: 82035cc92998b994d8b32ab474ae307f
   - enabled: 1
@@ -13,7 +13,7 @@ EditorBuildSettings:
     guid: 3b5066e2d0bc52640a64d33e69b90d7c
   - enabled: 1
     path: Assets/Scenes/MainArena.unity
-    guid: 7d198411b871a924aa655ee9f36dde1b
+    guid: aa5aa307ca1407a4eb20d373f0d21550
   - enabled: 1
     path: Assets/Scenes/CreditsScene.unity
     guid: f8d6533bc3746b044bf01ea98eaac8a0

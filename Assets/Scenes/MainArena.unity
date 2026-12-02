@@ -1184,6 +1184,14 @@ PrefabInstance:
       propertyPath: speed
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 2535208885215741858, guid: c571dee9fb026334f9743906527d674f, type: 3}
+      propertyPath: health
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2535208885215741858, guid: c571dee9fb026334f9743906527d674f, type: 3}
+      propertyPath: maxHealth
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 2668757593233504110, guid: c571dee9fb026334f9743906527d674f, type: 3}
       propertyPath: shootSound
       value: 
@@ -3441,7 +3449,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.ProbeVolumePerSceneData
   serializedBakingSet: {fileID: 0}
-  sceneGUID: 4fb6d2d97bd8e8447ba6d54ff05d26e6
+  sceneGUID: aa5aa307ca1407a4eb20d373f0d21550
   obsoleteAsset: {fileID: 0}
   obsoleteCellSharedDataAsset: {fileID: 0}
   obsoleteCellSupportDataAsset: {fileID: 0}

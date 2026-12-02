@@ -20,7 +20,7 @@ public class PlayerController : MonoBehaviour
     private float mouseX = 0f;
     private float mouseY = 0f;
 
-    private float health = 0f;
+    public float health = 0f;
     [SerializeField] private float maxHealth = 100f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -102,7 +102,7 @@ public class PlayerController : MonoBehaviour
 
         if (health <= 0)
         {
-            Debug.Log("rip :(");
+            
         }
     }
 
