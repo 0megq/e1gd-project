@@ -1,3 +1,4 @@
+using Unity.VisualScripting.ReorderableList.Element_Adder_Menu;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -10,6 +11,10 @@ public class GameManager : MonoBehaviour
     SpawnManager spawner;
     int waveNum = 1;
     int enemyCount = 0;
+
+    [SerializeField] GameObject[] weapons;
+    [SerializeField] GameObject[] weaponPresenters;
+    int weaponIndex = 0;
 
     void Start(){
         pController = player.GetComponent<PlayerController>();
@@ -25,18 +30,14 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
         if (ui != null) {
             ui.updateAmmo(pShooting.gun.getCurAmmo(), pShooting.gun.magSize);
             ui.updateHealth(pController.getCurHealth(), pController.getMaxHealth());
         }
 
-        if(pShooting.gun != null){
-            presenter.SetBullets(pShooting.gun.getCurAmmo() > 0);
-            pShooting.gun.bulletSpawnPoint = pController.cam.ScreenToWorldPoint(presenter.firepoint.position + Vector3.forward * pShooting.gun.bullet.GetComponent<Bullet>().distanceFromPlayer);
-        }
+        presenter.SetBullets(pShooting.gun.getCurAmmo() > 0);
         // update the bullet spawn point
-        
+        pShooting.gun.bulletSpawnPoint = pController.cam.ScreenToWorldPoint(presenter.firepoint.position + Vector3.forward * pShooting.gun.bullet.GetComponent<Bullet>().distanceFromPlayer);
     }
 
     void WeaponFired()
@@ -44,10 +45,34 @@ public class GameManager : MonoBehaviour
         presenter.Fire();
     }
 
-    void swapWeapons()
+    void swapWeapons(float val)
     {
-        pShooting.gun = pController.curWeapon.GetComponent<Gun>();
-        presenter = pController.curPresenter.GetComponent<WeaponPresenter>();
+        int prevWeaponIndex = weaponIndex;
+        
+
+        if(val > 0f && weaponIndex < weapons.Length - 1)
+        {
+            Debug.Log("increase");
+            weaponIndex++;
+        }else if(val < 0f && weaponIndex > 0)
+        {
+            Debug.Log("decrease");
+            weaponIndex--;
+        }
+
+        if(weaponIndex != prevWeaponIndex)
+        {
+            Debug.Log("Swapped");
+            weaponPresenters[prevWeaponIndex].SetActive(false);
+            weapons[prevWeaponIndex].SetActive(false);
+            weaponPresenters[weaponIndex].SetActive(true);
+            weapons[weaponIndex].SetActive(true);
+        }
+
+        presenter = weaponPresenters[weaponIndex].GetComponent<WeaponPresenter>();
+        pShooting.gun = weapons[weaponIndex].GetComponent<Gun>();
+
+        pShooting.gun.shotEvent.AddListener(WeaponFired);
     }
     
     // this is just to update wave count ui

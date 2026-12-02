@@ -14,11 +14,11 @@ public class WeaponPresenter : MonoBehaviour
     void Start()
     {
         animator = GetComponent<Animator>();
-        if (type == PresenterType.Megaphone) animator.Play("megaphone_idle");
     }
 
     public void Fire()
     {
+        Debug.Log("Fired");
         // determine the animation to play based on input and the current selected weapon
         animator.SetTrigger("fire");
     }
@@ -30,6 +30,7 @@ public class WeaponPresenter : MonoBehaviour
     
     public void SetBullets(bool hasBullets)
     {
+        // Debug.Log(hasBullets);
         animator.SetBool("hasBullets", hasBullets);
     }
 }

@@ -14,7 +14,7 @@ public class Gun : MonoBehaviour
     public ParticleSystem particleSystem;
 
     protected int currentAmmo;
-    protected bool isReloading = false;
+    public bool isReloading = false;
     protected float nextTimeToFire = 0f;
 
     public UnityEvent shotEvent; 
@@ -37,6 +37,9 @@ public class Gun : MonoBehaviour
             return;
         }
 
+        // decrease ammo
+        currentAmmo--;
+        
         // Fire the gun
         shotEvent.Invoke();
         if (particleSystem != null) particleSystem.Play();
@@ -44,8 +47,7 @@ public class Gun : MonoBehaviour
         // restart firecount timer
         nextTimeToFire = Time.time + fireRate;
 
-        // decrease ammo
-        currentAmmo--;
+        
 
         // spawn bullet
         GameObject bulletObject = Instantiate(bullet, bulletSpawnPoint, Camera.main.transform.rotation * Quaternion.Euler(bullet.GetComponent<Bullet>().rot));
