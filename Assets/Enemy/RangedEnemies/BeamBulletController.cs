@@ -5,7 +5,7 @@ public class BeamBulletController : MonoBehaviour
 {
     [Header("Beam Settings")]
     [SerializeField] private float maxBeamLength = 12f;
-    [SerializeField] private float beamExpandSpeed = 20f;
+    [SerializeField] private float beamExpandSpeed = 10f;
     [SerializeField] private float beamHoldDuration = 1f;
 
     [SerializeField] private LayerMask hitLayers;
@@ -34,6 +34,8 @@ public class BeamBulletController : MonoBehaviour
             {
                 hasHitObstacle = true;
 
+                Debug.Log("HIT SOMETHING?");
+
                 currentLength = hit.distance;
 
                 if (hit.collider.CompareTag("Player"))
@@ -56,7 +58,7 @@ public class BeamBulletController : MonoBehaviour
                 if (currentLength > maxBeamLength) currentLength = maxBeamLength;
             }
 
-            gameObject.transform.localScale = new Vector3(0.3f, 0.3f, currentLength);
+            gameObject.transform.localScale = new Vector3(0.3f, 0.3f, currentLength * 0.6f);
 
             yield return null;
         }
