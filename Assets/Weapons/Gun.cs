@@ -79,7 +79,7 @@ public class Gun : MonoBehaviour
     public void StartIdle()
     {
         state = State.Idle;
-        presenter.animator.Play("idle");
+        presenter.animator.PlayInFixedTime("idle", 0, 0.0f);
     }
 
     public void StartShoot()
@@ -87,12 +87,12 @@ public class Gun : MonoBehaviour
         // enter state
         state = State.Fire;
 
+        // play animation
+        presenter.animator.Play("fire", 0, 0.0f);
         // play sfx
         if (audioSource != null) audioSource.PlayOneShot(shootSound);
         // play vfx
         if (particleSystem != null) particleSystem.Play();
-        // play animation
-        presenter.animator.Play("fire");
 
         // decrease ammo
         currentAmmo--;
@@ -107,8 +107,8 @@ public class Gun : MonoBehaviour
     public void StartReload()
     {
         state = State.Reload;
+        presenter.animator.PlayInFixedTime("reload", 0, 0.0f);
         if (audioSource != null) audioSource.PlayOneShot(reloadSound);
-        presenter.animator.Play("reload");
 
         // setup delay
         reloadStartTime = Time.time;

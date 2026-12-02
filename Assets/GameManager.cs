@@ -54,6 +54,7 @@ public class GameManager : MonoBehaviour
         }
         pShooting.gun = weapons[weaponIndex].GetComponent<Gun>();
         pShooting.gun.StartIdle();
+        pShooting.gun.UpdateState();
     }
     
     // this is just to update wave count ui
