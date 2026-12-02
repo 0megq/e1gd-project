@@ -205,6 +205,8 @@ public class ChargeEnemy : MeleeEnemy
 
     private void OnCollisionEnter(Collision collision)
     {
+        if (currentState != EnemyState.Lunging) return;
+
         if (collision.gameObject.CompareTag("Player"))
         {
             ChangeState(EnemyState.AttackOut);

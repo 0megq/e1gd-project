@@ -121,5 +121,10 @@ public class MeleeEnemy : BaseEnemy
     protected override void Attack()
     {
         base.Attack();
+
+        if (target != null && target.TryGetComponent<PlayerController>(out PlayerController player))
+        {
+            player.ReceiveDamage(damageAmount);
+        }
     }
 }
