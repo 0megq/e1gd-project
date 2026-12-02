@@ -8,13 +8,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float speed;
     [SerializeField] float jumpPow;
     [SerializeField] float sens;
-    [SerializeField] GameObject[] weapons;
-    [SerializeField] GameObject[] weaponPresenters;
 
-    int curWeaponIndex = 0;
-    public GameObject curWeapon;
-    public GameObject curPresenter;
-    public UnityEvent swapWeapons;
+    public UnityEvent<float> swapWeapons;
     
     private Rigidbody rb;
     private Vector3 move;
@@ -37,9 +32,6 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody>();
 
         health = maxHealth;
-
-        curPresenter = GameObject.FindGameObjectWithTag("Presenter");
-        curWeapon = GameObject.FindGameObjectWithTag("Weapon");
     }
 
     // Update is called once per frame
@@ -85,25 +77,7 @@ public class PlayerController : MonoBehaviour
 
     void OnSwapWeapon(InputValue val)
     {
-        int prevIndex = curWeaponIndex;
-        float scroll = val.Get<float>();
-        if(scroll > 0f && curWeaponIndex > 0)
-        {
-            curWeaponIndex--;
-        }else if(scroll < 0f && curWeaponIndex < weapons.Length-1)
-        {
-           curWeaponIndex++;
-        }
-
-        if(prevIndex != curWeaponIndex){
-            Destroy(curPresenter);
-            Destroy(curWeapon);
-
-            curPresenter = Instantiate(weaponPresenters[curWeaponIndex], transform);
-            curWeapon = Instantiate(weapons[curWeaponIndex], Camera.main.transform);
-
-            swapWeapons.Invoke();
-        }
+        swapWeapons?.Invoke(val.Get<float>());
     }
 
     void OnCollisionEnter(Collision collision)

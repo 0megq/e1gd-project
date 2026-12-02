@@ -427,7 +427,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &9040414163105480940
 RectTransform:
   m_ObjectHideFlags: 0
@@ -497,7 +497,7 @@ PrefabInstance:
     - target: {fileID: 3922606994157284321, guid: 02e71e8d3ab2eee41aee176b87b8199c, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 9100000, guid: d0c78eeba22999147a6f7892785ece14, type: 2}
+      objectReference: {fileID: 9100000, guid: 1ff1eeb3c5b6d254795ea3e8984e0c71, type: 2}
     - target: {fileID: 5917737178743057041, guid: 02e71e8d3ab2eee41aee176b87b8199c, type: 3}
       propertyPath: m_Name
       value: MegaphonePresenter
