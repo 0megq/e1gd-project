@@ -204,7 +204,7 @@ MonoBehaviour:
   sfxGroup: {fileID: 0}
   deathSound: {fileID: 8300000, guid: 973f2cae01c37fc4db3cf74bfc384ab4, type: 3}
   flightHeight: 10
-  bobbingSpeed: 2
+  bobbingSpeed: 1
   bobbingAmount: 1
   body: {fileID: 5115589368775151608}
   radius: 2

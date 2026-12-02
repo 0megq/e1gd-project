@@ -362,6 +362,9 @@ MonoBehaviour:
   speed: 5
   damageAmount: 10
   target: {fileID: 970487419}
+  hitSound: {fileID: 0}
+  sfxGroup: {fileID: 0}
+  deathSound: {fileID: 0}
   jumpHeight: 5
   jumpForwardSpeed: 6
   jumpCooldown: 0.3
