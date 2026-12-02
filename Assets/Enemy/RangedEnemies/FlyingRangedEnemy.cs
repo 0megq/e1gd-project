@@ -11,6 +11,8 @@ public class FlyingRangedEnemy : BaseEnemy
 
     [SerializeField] private float radius = 2f;
 
+    [SerializeField] private float height = 0.5f;
+
     private Color baseColor;
 
     private float flightTimer = 0f;
@@ -164,26 +166,34 @@ public class FlyingRangedEnemy : BaseEnemy
 
         currentState = newState;
 
-        if (body.TryGetComponent<Renderer>(out Renderer enemyRenderer))
+        body.TryGetComponent<Renderer>(out Renderer enemyRenderer);
+
+        switch (currentState)
         {
-            switch (currentState)
-            {
-                case EnemyState.Attacking:
+            case EnemyState.Attacking:
+                if (enemyRenderer != null)
+                {
                     enemyRenderer.material.color = Color.red;
-                    fireRate = baseFireRate;
-                    break;
+                }
+                fireRate = baseFireRate;
+                break;
 
-                case EnemyState.Chasing:
+            case EnemyState.Chasing:
+                if (enemyRenderer != null)
+                {
                     enemyRenderer.material.color = baseColor;
-                    break;
+                }
+                break;
 
-                case EnemyState.Fleeing:
+            case EnemyState.Fleeing:
+                if (enemyRenderer != null)
+                {
                     enemyRenderer.material.color = Color.green;
-                    fireRate = baseFireRate * 2;
+                }
+                fireRate = baseFireRate * 2;
 
-                    CalculateFleePath();
-                    break;
-            }
+                CalculateFleePath();
+                break;
         }
     }
 
@@ -237,8 +247,8 @@ public class FlyingRangedEnemy : BaseEnemy
     {
         base.Attack();
 
-        Vector3 directionToPlayer = (target.position - body.position).normalized;
-        Vector3 spawnPos = body.position + (directionToPlayer * 1.5f);
+        Vector3 directionToPlayer = (target.position - (body.position + new Vector3(0, height, 0))).normalized;
+        Vector3 spawnPos = body.position + (directionToPlayer * 1.5f) + new Vector3(0, height, 0);
 
         Instantiate(bullet, spawnPos, Quaternion.LookRotation(directionToPlayer));
     }

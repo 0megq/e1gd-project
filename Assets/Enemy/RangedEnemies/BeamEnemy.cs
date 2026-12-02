@@ -20,7 +20,10 @@ public class BeamEnemy : BaseEnemy
     {
         base.Start();
         
-        baseColor = enemyRenderer.material.color;
+        if (enemyRenderer != null)
+        {
+            baseColor = enemyRenderer.material.color;
+        }
     }
 
     void Update()
@@ -63,7 +66,10 @@ public class BeamEnemy : BaseEnemy
                 break;
 
             case EnemyState.Chasing:
-                enemyRenderer.material.color = baseColor;
+                if (enemyRenderer != null)
+                {
+                    enemyRenderer.material.color = baseColor;
+                }
                 break;
         }
     }
@@ -73,7 +79,10 @@ public class BeamEnemy : BaseEnemy
         agent.isStopped = true;
         agent.velocity = Vector3.zero;
 
-        enemyRenderer.material.color = Color.yellow;
+        if (enemyRenderer != null)
+        {
+            enemyRenderer.material.color = Color.yellow;
+        }
 
         float timer = 0f;
         while (timer < windUpTime)
@@ -92,7 +101,10 @@ public class BeamEnemy : BaseEnemy
             yield return null;
         }
 
-        enemyRenderer.material.color = Color.red;
+        if (enemyRenderer != null)
+        {
+            enemyRenderer.material.color = Color.red;
+        }
         base.Attack();
 
         yield return StartCoroutine(beam.FireSequence());
