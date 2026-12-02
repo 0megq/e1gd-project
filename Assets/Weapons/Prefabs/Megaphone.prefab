@@ -16,7 +16,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5738456080911321149
 Transform:
   m_ObjectHideFlags: 0
@@ -48,8 +48,9 @@ MonoBehaviour:
   fireRate: 0.5
   magSize: 5
   bullet: {fileID: 6502374404013988439, guid: 27f98f85c40bb9b4b99d9fcfc8c78dda, type: 3}
-  bulletSpawnPoint: {x: 0, y: 0, z: 0}
+  bulletSpawnPoint: {x: 9.058683, y: -1.6068463, z: 12.769838}
   particleSystem: {fileID: 0}
+  isReloading: 0
   shotEvent:
     m_PersistentCalls:
       m_Calls: []
