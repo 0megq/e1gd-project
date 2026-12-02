@@ -3,30 +3,25 @@ using UnityEngine;
 public class PlayerShooting : MonoBehaviour
 {
     public Gun gun;
-    private bool isHoldingShoot = false;
 
     void OnShoot()
     {
-        isHoldingShoot = true;
+        gun.shootHeld = true;
     }
 
     void OnShootRelease()
     {
-        isHoldingShoot = false;
+        gun.shootHeld = false;
     }
 
     void OnReload()
     {
-        if (gun != null)
-        {
-            gun.TryReload();
-        }
+        gun.reloadPressed = true;
     }
     void Update()
     {
-        if (isHoldingShoot && gun != null)
-        {
-            gun.Shoot();
-        }
+        gun.UpdateState();
+
+        gun.reloadPressed = false;
     }
 }

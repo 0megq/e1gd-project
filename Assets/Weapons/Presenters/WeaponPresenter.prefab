@@ -140,7 +140,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   firepoint: {fileID: 0}
-  type: 0
+  animator: {fileID: 3922606994157284321}
 --- !u!1 &7753991088429400398
 GameObject:
   m_ObjectHideFlags: 0
