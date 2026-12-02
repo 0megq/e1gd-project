@@ -259,18 +259,19 @@ MonoBehaviour:
   damageAmount: 10
   target: {fileID: 0}
   hitSound: {fileID: 8300000, guid: 2b9919946551d9846bf4a859697332db, type: 3}
+  sfxGroup: {fileID: 0}
   deathSound: {fileID: 8300000, guid: 973f2cae01c37fc4db3cf74bfc384ab4, type: 3}
   attackRange: 2
   lineOfSightLayers:
     serializedVersion: 2
     m_Bits: 192
   baseAttackRate: 2
-  minChargeRate: 0.9
-  maxChargeRate: 1.1
-  chargeDuration: 2
+  minChargeRate: 0.3
+  maxChargeRate: 0.4
+  chargeDuration: 1
   lungeDuration: 2
   attackOutDuration: 0.1
-  chargeSpeed: 10
+  chargeSpeed: 15
   jumpForce: 10
   chargeRange: 8
 --- !u!195 &3207881928464732448
