@@ -46,13 +46,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gun
   reloadTime: 1.5
-  recoilTime: 0.1
+  recoilTime: 0.2
   fireRate: 0.5
   magSize: 5
   bullet: {fileID: 6502374404013988439, guid: 27f98f85c40bb9b4b99d9fcfc8c78dda, type: 3}
-  bulletSpawnPoint: {x: 9.058683, y: -1.6068463, z: 12.769838}
   particleSystem: {fileID: 0}
-  isReloading: 0
   reloadPressed: 0
   shootHeld: 0
   audioSource: {fileID: 0}
