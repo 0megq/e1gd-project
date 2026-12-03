@@ -15,12 +15,8 @@ public class HealthDropScript : MonoBehaviour
         mat.color = Color.red;
         transform.localScale = new Vector3(0.25f, 0.25f, 0.25f);
         StartCoroutine(updateColor());
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        Destroy(gameObject, 10f);
     }
 
     IEnumerator updateColor()
