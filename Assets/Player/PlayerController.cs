@@ -96,6 +96,15 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    void OnTriggerEnter(Collider collision)
+    {
+        if (collision.gameObject.CompareTag("HealthDrop"))
+        {
+            health += collision.gameObject.GetComponent<HealthDropScript>().healing;
+            Destroy(collision.gameObject);
+        }
+    }
+
     public void ReceiveDamage(float amount)
     {
         health = Mathf.Clamp(0, health - amount, maxHealth);

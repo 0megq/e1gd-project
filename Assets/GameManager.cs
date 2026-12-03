@@ -13,6 +13,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] GameObject[] weapons;
     int weaponIndex = 0;
 
+    float damageScale = 0f;
+
     void Start(){
         Time.timeScale = 1f;
         pController = player.GetComponent<PlayerController>();
@@ -65,12 +67,14 @@ public class GameManager : MonoBehaviour
         pShooting.gun = weapons[weaponIndex].GetComponent<Gun>();
         pShooting.gun.StartIdle();
         pShooting.gun.UpdateState();
+        // pShooting.gun.bullet.GetComponent<Bullet>().damage += damageScale;
     }
     
     // this is just to update wave count ui
     void OnWaveStarted(int wave)
     {
         waveNum++;
+        damageScale += 2f;
         if (ui != null){
             ui.updateWave(wave);
             StartCoroutine(ui.startTimer());

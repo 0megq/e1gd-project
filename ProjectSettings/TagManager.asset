@@ -10,6 +10,7 @@ TagManager:
   - SpawnPoint
   - Presenter
   - Weapon
+  - HealthDrop
   layers:
   - Default
   - TransparentFX

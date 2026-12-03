@@ -8,7 +8,7 @@ public class Bullet : MonoBehaviour
 
     private Rigidbody rb;
 
-    [SerializeField] float damage = 10f;
+    public float damage = 10f;
 
     [SerializeField] bool destroyOnCollision = true;
 
