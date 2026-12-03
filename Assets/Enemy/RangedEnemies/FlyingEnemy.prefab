@@ -207,7 +207,7 @@ MonoBehaviour:
   bobbingSpeed: 1
   bobbingAmount: 1
   body: {fileID: 5115589368775151608}
-  radius: 2
+  radius: 1
   height: 3
   attackRange: 20
   runDistance: 7.5
