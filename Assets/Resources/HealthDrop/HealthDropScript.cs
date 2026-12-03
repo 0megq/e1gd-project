@@ -4,7 +4,7 @@ using UnityEngine;
 public class HealthDropScript : MonoBehaviour
 {
     public float healing = 10f;
-    public float dropChance = 0.5f;
+    public float dropChance = 0.33f;
     [SerializeField] Material mat;
 
     float animDelay = 0.1f;

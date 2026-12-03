@@ -41,8 +41,6 @@ public class BaseEnemy : MonoBehaviour
         health = maxHealth;
 
         healthDrop = Resources.Load<GameObject>("HealthDrop/HealthDrop");
-        Debug.Log(healthDrop);
-        // Debug.Log(health);
 
         TryGetComponent<NavMeshAgent>(out agent);
 
@@ -71,8 +69,8 @@ public class BaseEnemy : MonoBehaviour
         if (health - damage <= 0)
         {
             if (deathSound != null) PlaySound(deathSound);
-            
-            if(Random.value <= healthDrop.GetComponent<HealthDropScript>().dropChance)
+
+            if(Random.value <= healthDrop.transform.GetChild(0).GetComponent<HealthDropScript>().dropChance)
             {
                 Vector3 pos = new Vector3(transform.position.x, -0.5f, transform.position.z);
                 Instantiate(healthDrop, pos, Quaternion.identity);

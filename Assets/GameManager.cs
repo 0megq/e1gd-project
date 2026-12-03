@@ -13,7 +13,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] GameObject[] weapons;
     int weaponIndex = 0;
 
-    float damageScale = 0f;
+    bool megaUnlock = false;
 
     void Start(){
         Time.timeScale = 1f;
@@ -44,6 +44,8 @@ public class GameManager : MonoBehaviour
                 StartCoroutine(ui.lose());
             }
         }
+
+        Debug.Log(pShooting.gun.bullet.GetComponent<Bullet>().damage);
     }
 
     void swapWeapons(float val)
@@ -51,7 +53,7 @@ public class GameManager : MonoBehaviour
         int prevWeaponIndex = weaponIndex;
         
 
-        if(val < 0f && weaponIndex < weapons.Length - 1)
+        if(megaUnlock && val < 0f && weaponIndex < weapons.Length - 1)
         {
             weaponIndex++;
         }else if(val > 0f && weaponIndex > 0)
@@ -63,18 +65,20 @@ public class GameManager : MonoBehaviour
         {
             weapons[prevWeaponIndex].SetActive(false);
             weapons[weaponIndex].SetActive(true);
+            pShooting.gun = weapons[weaponIndex].GetComponent<Gun>();
+            pShooting.gun.StartIdle();
+            pShooting.gun.UpdateState();
         }
-        pShooting.gun = weapons[weaponIndex].GetComponent<Gun>();
-        pShooting.gun.StartIdle();
-        pShooting.gun.UpdateState();
-        // pShooting.gun.bullet.GetComponent<Bullet>().damage += damageScale;
     }
     
     // this is just to update wave count ui
     void OnWaveStarted(int wave)
     {
         waveNum++;
-        damageScale += 2f;
+        if(waveNum > 5){
+            megaUnlock = true;
+        }
+
         if (ui != null){
             ui.updateWave(wave);
             StartCoroutine(ui.startTimer());

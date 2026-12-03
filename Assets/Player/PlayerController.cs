@@ -100,7 +100,7 @@ public class PlayerController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("HealthDrop"))
         {
-            health += collision.gameObject.GetComponent<HealthDropScript>().healing;
+            health += (health != maxHealth) ? collision.gameObject.transform.GetChild(0).GetComponent<HealthDropScript>().healing : 0;
             Destroy(collision.gameObject);
         }
     }
