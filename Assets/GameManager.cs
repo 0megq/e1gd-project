@@ -8,7 +8,7 @@ public class GameManager : MonoBehaviour
     UIManager ui;
     SpawnManager spawner;
     int waveNum = 0;
-    int enemyCount = 0;
+    // int enemyCount = 0;
 
     [SerializeField] GameObject[] weapons;
     int weaponIndex = 0;
