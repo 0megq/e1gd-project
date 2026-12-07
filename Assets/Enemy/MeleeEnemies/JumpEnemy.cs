@@ -1,11 +1,10 @@
-using NUnit.Framework.Interfaces;
 using UnityEngine;
 
 public class JumpEnemy : BaseEnemy
 {
     [Header("Jump Settings")]
-    [SerializeField] private float jumpHeight = 5f;
-    [SerializeField] private float jumpForwardSpeed = 6f;
+    [SerializeField] private float jumpHeight = 2f;
+    [SerializeField] private float jumpForwardSpeed = 3f;
     [SerializeField] private float jumpCooldown = 0.3f;
     [SerializeField] private float landingDuration = 0.15f;
     [SerializeField] private float turnSpeed = 8f;
@@ -13,6 +12,9 @@ public class JumpEnemy : BaseEnemy
     [Header("Ground Check")]
     [SerializeField] private float groundCheckDistance = 0.6f;
     [SerializeField] private LayerMask groundLayer;
+
+    [SerializeField] private float attackCooldown = 3.0f;
+    private float nextAttackTime = 0.0f;
 
     private Rigidbody rb;
     private Animator animator;
@@ -37,14 +39,14 @@ public class JumpEnemy : BaseEnemy
             rb.freezeRotation = true;
         }
 
-        ChangeState(EnemyState.Idle);
-
         if (enemyRenderer != null)
         {
             baseColor = enemyRenderer.material.color;
 
             Debug.Log("Hi!");
         }
+
+        ChangeState(EnemyState.Idle);
     }
 
     void Update()
@@ -152,5 +154,30 @@ public class JumpEnemy : BaseEnemy
     {
         Gizmos.color = isGrounded ? Color.green : Color.red;
         Gizmos.DrawLine(transform.position, transform.position + Vector3.down * groundCheckDistance);
+    }
+
+    private void OnCollisionStay(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            if (Time.time >= nextAttackTime)
+            {
+                Attack();
+                nextAttackTime = Time.time + attackCooldown;
+
+                Vector3 bounceDir = (transform.position - collision.transform.position).normalized;
+                bounceDir.y = 0f;
+                rb.linearVelocity = (bounceDir * jumpForwardSpeed) + (Vector3.up * jumpHeight);
+            }
+        }
+    }
+
+    protected override void Attack()
+    {
+        base.Attack();
+        if (target != null && target.TryGetComponent<PlayerController>(out PlayerController player))
+        {
+            player.ReceiveDamage(damageAmount);
+        }
     }
 }
