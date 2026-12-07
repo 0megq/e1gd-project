@@ -75,13 +75,15 @@ public class GameManager : MonoBehaviour
     void OnWaveStarted(int wave)
     {
         waveNum++;
-        if(waveNum > 5){
-            megaUnlock = true;
-        }
+        
 
         if (ui != null){
             ui.updateWave(wave);
             StartCoroutine(ui.startTimer());
+        }
+
+        if(waveNum > 5){
+            megaUnlock = true;
         }
     }
 

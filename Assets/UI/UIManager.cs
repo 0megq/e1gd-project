@@ -52,6 +52,17 @@ public class UIManager : MonoBehaviour
         waveTimer.enabled = false;
     }
 
+    public IEnumerator updateMiddleText(string text)
+    {
+        waveTimer.enabled = true;
+
+        waveTimer.text = text;
+
+        yield return new WaitForSeconds(2f);
+
+        waveTimer.enabled = false;
+    }
+
     public IEnumerator lose()
     {
         waveTimer.enabled = true;

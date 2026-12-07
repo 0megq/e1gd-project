@@ -24,7 +24,7 @@ public class HealthDropScript : MonoBehaviour
         while(true){
             for(float i = 0; i <= 1; i+=0.1f)
             {
-                mat.color = new Color(1.0f, i, i);
+                mat.color = new Color(i, 1.0f, i);
                 transform.localScale = new Vector3(1f + (i/4.0f), 1f + (i/4.0f), 1f + (i/4.0f));
                 
                 yield return new WaitForSeconds(animDelay);
@@ -32,7 +32,7 @@ public class HealthDropScript : MonoBehaviour
 
             for(float i = 1; i >= 0; i-=0.1f)
             {
-                mat.color = new Color(1.0f, i, i);
+                mat.color = new Color(i, 1.0f, i);
                 transform.localScale = new Vector3(1f + (i/4.0f), 1f + (i/4.0f), 1f + (i/4.0f));
                 
                 yield return new WaitForSeconds(animDelay);
